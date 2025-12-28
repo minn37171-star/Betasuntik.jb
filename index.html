@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suntik • MinnStor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="menuBtn" class="menu-btn">☰</div>
+
+<!-- SIDE MENU -->
+<div id="sideMenu" class="side-menu">
+  <h3>Suntik • MinnStore</h3>
+  <a href="https://whatsapp.com/channel/0029VbBaEg5EFeXtZ6eiiH0d" target="_blank">📢 Saluran Pembuat</a>
+  <a href="https://discord.gg/dTPgV9Ypqz" target="_blank">💬 Discord Pembuat</a>
+  <button onclick="openTicket()">🎫 Ticket Admin</button>
+
+  <h4>Deskripsi</h4>
+  <p>Panel suntik sosial media otomatis, cepat, dan real-time.</p>
+
+  <h4>Rules</h4>
+  <ul>
+    <li>Link harus valid</li>
+    <li>Order tidak bisa dibatalkan</li>
+    <li>Deposit wajib upload bukti</li>
+    <li>Saldo tidak bisa refund</li>
+  </ul>
+</div>
+
+<div class="container">
+
+  <!-- BANNER -->
+  <div class="banner">
+    <img src="https://files.catbox.moe/f56971.gif" alt="Banner">
+  </div>
+
+  <!-- BRAND -->
+  <div class="card brand">
+    <h2>Suntik • MinnStore</h2>
+    <p>Panel Suntik Sosial Media Otomatis</p>
+  </div>
+
+  <!-- SALDO -->
+  <div class="card">
+    <h3>Saldo</h3>
+    <h2>Rp <span id="saldo">0</span></h2>
+  </div>
+
+  <!-- ORDER -->
+  <div class="card">
+    <h3>Order</h3>
+
+    <select id="service">
+      <option value="">Pilih Layanan</option>
+      <option value="tiktok">TikTok Followers</option>
+      <option value="ig">Instagram Followers</option>
+      <option value="yt">YouTube Views</option>
+      <option value="dc">Discord Member</option>
+    </select>
+
+    <input id="link" placeholder="Link Target">
+    <input id="quantity" type="number" placeholder="Jumlah">
+
+    <div class="total">Total: Rp <span id="totalPrice">0</span></div>
+    <button id="orderBtn" disabled>Order Sekarang</button>
+  </div>
+
+  <!-- DEPOSIT -->
+  <div class="card">
+    <h3>Deposit</h3>
+
+    <input id="depositAmount" type="number" placeholder="Minimal 1.000">
+    <input id="proofFile" type="file">
+
+    <div class="pay-row">
+      <button onclick="showDana()">DANA</button>
+      <button onclick="showGopay()">GOPAY</button>
+      <button onclick="showQris()">QRIS</button>
+    </div>
+
+    <div id="paymentInfo" class="payment-info" style="display:none"></div>
+
+    <img id="qrisImg" src="https://files.catbox.moe/mf3n28.png"
+         style="display:none;width:100%;margin-top:10px;border-radius:8px">
+
+    <button id="depositBtn" disabled>Deposit Sekarang</button>
+    <button id="confirmTransferBtn" class="secondary" disabled>
+      Saya sudah transfer
+    </button>
+  </div>
+
+  <!-- RIWAYAT -->
+  <div class="card">
+    <h3>Riwayat Order</h3>
+    <div id="orderHistory"></div>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="card admin-panel" id="adminPanel" style="display:none">
+    <h3>Admin Panel</h3>
+    <button onclick="resetSaldo()">Reset Saldo</button>
+    <button onclick="clearHistory()">Clear History</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

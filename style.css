@@ -1,0 +1,141 @@
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#061a33;
+  color:#fff;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at top left, rgba(255,204,0,.08), transparent 40%),
+    radial-gradient(circle at center right, rgba(123,92,255,.08), transparent 45%),
+    radial-gradient(circle at bottom left, rgba(0,229,255,.08), transparent 45%);
+  z-index:-1;
+}
+
+/* MENU */
+.menu-btn{
+  position:fixed;
+  top:12px;left:12px;
+  background:#0a2a55;
+  color:#ffcc00;
+  padding:8px 14px;
+  border-radius:6px;
+  font-size:24px;
+  cursor:pointer;
+  z-index:9999;
+}
+
+/* SIDE MENU */
+.side-menu{
+  position:fixed;
+  top:0;left:-260px;
+  width:260px;height:100vh;
+  background:#0a2a55;
+  padding:16px;
+  transition:.3s;
+  overflow-y:auto;
+  z-index:9998;
+}
+.side-menu.active{left:0}
+
+.side-menu a,.side-menu button{
+  display:block;
+  margin-bottom:8px;
+  padding:10px;
+  background:#123b73;
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  text-align:left;
+}
+
+/* CONTAINER */
+.container{
+  max-width:420px;
+  margin:auto;
+  padding:80px 14px 20px;
+}
+
+/* BANNER */
+.banner{
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:14px;
+  animation:glow 4s infinite alternate;
+}
+.banner img{width:100%;display:block}
+
+@keyframes glow{
+  from{box-shadow:0 0 10px rgba(0,229,255,.3)}
+  to{box-shadow:0 0 18px rgba(123,92,255,.5)}
+}
+
+/* CARD */
+.card{
+  background:#0a2a55;
+  padding:14px;
+  border-radius:8px;
+  margin-bottom:14px;
+  border:1px solid rgba(255,255,255,.08);
+  position:relative;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  left:0;top:0;
+  width:4px;height:100%;
+  background:linear-gradient(#ffcc00,#7b5cff,#00e5ff);
+}
+
+/* BRAND */
+.brand{text-align:center}
+.brand h2{color:#ffcc00}
+
+/* FORM */
+input,select,button{
+  width:100%;
+  padding:10px;
+  margin-top:8px;
+  border-radius:6px;
+  border:none;
+}
+
+button{
+  background:#ffcc00;
+  color:#000;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:disabled{opacity:.5}
+
+/* PAYMENT */
+.pay-row{display:flex;gap:8px;margin-top:8px}
+.pay-row button{flex:1}
+
+.payment-info{
+  margin-top:10px;
+  padding:10px;
+  background:#123b73;
+  border-left:4px solid #ffcc00;
+  border-radius:6px;
+  font-weight:bold;
+}
+
+/* SECONDARY */
+button.secondary{
+  background:linear-gradient(135deg,#00c3ff,#0077ff);
+  color:#fff;
+}
+
+/* ADMIN */
+.admin-panel{
+  border:1px dashed #ffcc00;
+  background:rgba(255,204,0,.08);
+}
